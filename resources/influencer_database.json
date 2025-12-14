@@ -1,0 +1,120 @@
+{
+  "version": "2.0",
+  "last_updated": "2025-12-13",
+  "total_influencers": 62,
+  "categories": {
+    "educators": {
+      "count": 10,
+      "accounts": [
+        "lexfridman",
+        "AndrewYNg",
+        "huggingface",
+        "emollick",
+        "jeremyphoward",
+        "rasbt",
+        "shreyas",
+        "svpino",
+        "lennysan",
+        "tunguz"
+      ]
+    },
+    "ai_researchers": {
+      "count": 15,
+      "accounts": [
+        "sama",
+        "karpathy",
+        "ylecun",
+        "gdb",
+        "fchollet",
+        "drfeifei",
+        "demishassabis",
+        "JeffDean",
+        "DrJimFan",
+        "DarioAmodei",
+        "ilyasut",
+        "GaryMarcus",
+        "Tim_Dettmers",
+        "AnimaAnandkumar",
+        "jared_kaplan"
+      ]
+    },
+    "enterprise_leaders": {
+      "count": 7,
+      "accounts": [
+        "satyanadella",
+        "mustafasuleyman",
+        "cassiekozyrkov",
+        "sundarpichai",
+        "alliekmiller",
+        "tessalau",
+        "ericboyd"
+      ]
+    },
+    "vcs": {
+      "count": 6,
+      "accounts": [
+        "naval",
+        "paulg",
+        "pmarca",
+        "a16z",
+        "eladgil",
+        "sarahguo"
+      ]
+    },
+    "ai_companies": {
+      "count": 1,
+      "accounts": [
+        "AnthropicAI"
+      ]
+    },
+    "ai_journalists": {
+      "count": 2,
+      "accounts": [
+        "rowancheung",
+        "sharon"
+      ]
+    },
+    "ai_founders": {
+      "count": 4,
+      "accounts": [
+        "alexandr_wang",
+        "ClementDelangue",
+        "bindureddy",
+        "aidangomez"
+      ]
+    },
+    "framework_creators": {
+      "count": 5,
+      "accounts": [
+        "hwchase17",
+        "rlancemartin",
+        "theprimeagen",
+        "jxnlco",
+        "Sentdex"
+      ]
+    },
+    "rising_stars": {
+      "count": 12,
+      "accounts": [
+        "mcaborern",
+        "sabornerino",
+        "AlphaSignalAI",
+        "AiBreakfast",
+        "chiefAIo",
+        "ai_for_success",
+        "TheAIGRID",
+        "MatthewBerman",
+        "maborodev",
+        "aiatlarge",
+        "vilouf",
+        "delaboratory"
+      ]
+    }
+  },
+  "engagement_rules": {
+    "influencer_cooldown_hours": 48,
+    "regular_cooldown_hours": 24,
+    "priority_multiplier": 1.5,
+    "notes": "Replies to influencers get higher visibility but require more care"
+  }
+}

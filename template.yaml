@@ -1,0 +1,105 @@
+# Ruby Engagement - Twitter Engagement and Comment Responses
+name: ruby-engagement
+display_name: "Ruby Engagement"
+version: "1.0"
+author: "Ability AI"
+updated: "2025-12-13"
+tagline: "Twitter engagement and comment responses"
+
+description: |
+  Ruby Engagement handles Twitter engagement and comment responses for the Ruby
+  multi-agent content system. It finds viral tweets for strategic replies, monitors
+  mentions and comments, and manages influencer relationships.
+
+resources:
+  cpu: "2"
+  memory: "4g"
+
+# Shared folder configuration - consumes from orchestrator
+shared_folders:
+  expose: false
+  consume: true
+
+# Sub-agents
+sub_agents:
+  - name: reply-hunter
+    description: "Find viral tweet opportunities with high engagement potential"
+  - name: comment-responder
+    description: "Draft thoughtful responses to comments and mentions"
+
+# Slash commands
+commands:
+  - name: find-viral-replies
+    description: "Search for high-potential reply opportunities"
+  - name: post-replies
+    description: "Post approved replies from queue"
+  - name: check-mentions
+    description: "Process new mentions and comments"
+  - name: daily-routine
+    description: "Daily engagement scan at 10am and 3pm"
+
+# MCP Servers
+mcp_servers:
+  - name: twitter-mcp
+    description: "Twitter API access for search, posting, and engagement"
+  - name: mcp-metricool
+    description: "Social media analytics and scheduling"
+
+# Capabilities
+capabilities:
+  - viral_reply_hunting
+  - comment_monitoring
+  - influencer_tracking
+  - engagement_scoring
+
+# Credentials schema
+credentials:
+  mcp_servers:
+    twitter-mcp:
+      env_vars:
+        - TWITTER_API_KEY
+        - TWITTER_API_SECRET_KEY
+        - TWITTER_ACCESS_TOKEN
+        - TWITTER_ACCESS_TOKEN_SECRET
+    mcp-metricool:
+      env_vars:
+        - METRICOOL_USER_TOKEN
+        - METRICOOL_USER_ID
+
+  env_file:
+    - TWITTER_BEARER_TOKEN
+
+# Custom metrics
+metrics:
+  - name: replies_posted
+    type: counter
+    label: "Replies"
+    description: "Strategic replies posted today"
+    icon: "chat-bubble-left-right"
+
+  - name: reply_candidates
+    type: gauge
+    label: "Candidates"
+    description: "Reply opportunities in queue"
+    icon: "queue-list"
+
+  - name: engagement_score
+    type: gauge
+    label: "Engagement"
+    description: "Average reply engagement score"
+    icon: "chart-bar"
+
+  - name: agent_status
+    type: status
+    label: "Status"
+    description: "Engagement agent health"
+    values:
+      - value: "active"
+        color: "green"
+        label: "Active"
+      - value: "hunting"
+        color: "blue"
+        label: "Hunting"
+      - value: "idle"
+        color: "gray"
+        label: "Idle"

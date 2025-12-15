@@ -15,9 +15,11 @@ resources:
   cpu: "2"
   memory: "4g"
 
-# Shared folder configuration - consumes from orchestrator
+# Shared folder configuration - full mesh (all expose and consume)
+# Each agent writes to /home/developer/shared-out/
+# Each agent reads from /home/developer/shared-in/{agent-name}/
 shared_folders:
-  expose: false
+  expose: true
   consume: true
 
 # Sub-agents
@@ -54,20 +56,30 @@ capabilities:
 
 # Credentials schema
 credentials:
-  mcp_servers:
-    twitter-mcp:
-      env_vars:
-        - TWITTER_API_KEY
-        - TWITTER_API_SECRET_KEY
-        - TWITTER_ACCESS_TOKEN
-        - TWITTER_ACCESS_TOKEN_SECRET
-    mcp-metricool:
-      env_vars:
-        - METRICOOL_USER_TOKEN
-        - METRICOOL_USER_ID
-
-  env_file:
-    - TWITTER_BEARER_TOKEN
+  required:
+    # Twitter MCP
+    - name: TWITTER_API_KEY
+      description: Twitter API key
+      service: twitter
+    - name: TWITTER_API_SECRET_KEY
+      description: Twitter API secret key
+      service: twitter
+    - name: TWITTER_ACCESS_TOKEN
+      description: Twitter access token
+      service: twitter
+    - name: TWITTER_ACCESS_TOKEN_SECRET
+      description: Twitter access token secret
+      service: twitter
+    - name: TWITTER_BEARER_TOKEN
+      description: Twitter bearer token for v2 API
+      service: twitter
+    # Metricool MCP
+    - name: METRICOOL_USER_TOKEN
+      description: Metricool API user token
+      service: metricool
+    - name: METRICOOL_USER_ID
+      description: Metricool user ID
+      service: metricool
 
 # Custom metrics
 metrics:

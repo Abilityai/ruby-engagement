@@ -2,7 +2,7 @@
   "mcpServers": {
     "twitter-mcp": {
       "command": "npx",
-      "args": ["-y", "@enescinar/twitter-mcp"],
+      "args": ["-y", "@enescinar/twitter-mcp@0.3.0"],
       "env": {
         "API_KEY": "${TWITTER_API_KEY}",
         "API_SECRET_KEY": "${TWITTER_API_SECRET_KEY}",
@@ -11,8 +11,8 @@
       }
     },
     "mcp-metricool": {
-      "command": "npx",
-      "args": ["-y", "mcp-metricool"],
+      "command": "uvx",
+      "args": ["mcp-metricool@1.1.9"],
       "env": {
         "METRICOOL_USER_TOKEN": "${METRICOOL_USER_TOKEN}",
         "METRICOOL_USER_ID": "${METRICOOL_USER_ID}"
